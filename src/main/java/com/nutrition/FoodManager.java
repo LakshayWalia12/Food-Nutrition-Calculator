@@ -5,7 +5,35 @@ import java.util.ArrayList;
 
 public class FoodManager {
 
+    // Add Food with Input Validation
     public void addFood(Food food) {
+
+        if (food == null) {
+            System.out.println("Error: Food details cannot be empty!");
+            return;
+        }
+
+        if (food.getFoodName() == null ||
+                food.getFoodName().trim().isEmpty()) {
+            System.out.println("Error: Food name cannot be empty!");
+            return;
+        }
+
+        if (food.getCalories() < 0 ||
+                food.getProtein() < 0 ||
+                food.getCarbohydrates() < 0 ||
+                food.getFats() < 0) {
+            System.out.println("Error: Nutrition values cannot be negative!");
+            return;
+        }
+
+        if (!Double.isFinite(food.getCalories()) ||
+                !Double.isFinite(food.getProtein()) ||
+                !Double.isFinite(food.getCarbohydrates()) ||
+                !Double.isFinite(food.getFats())) {
+            System.out.println("Error: Enter valid numeric nutrition values!");
+            return;
+        }
 
         String sql = "INSERT INTO food_items " +
                 "(food_name, calories, protein, carbohydrates, fats) " +
@@ -14,7 +42,7 @@ public class FoodManager {
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, food.getFoodName());
+            ps.setString(1, food.getFoodName().trim());
             ps.setDouble(2, food.getCalories());
             ps.setDouble(3, food.getProtein());
             ps.setDouble(4, food.getCarbohydrates());
@@ -29,6 +57,7 @@ public class FoodManager {
         }
     }
 
+    // Display All Foods
     public void displayFoods() {
 
         String sql = "SELECT * FROM food_items";
@@ -39,7 +68,10 @@ public class FoodManager {
 
             System.out.println("\n----- FOOD LIST -----");
 
+            boolean found = false;
+
             while (rs.next()) {
+                found = true;
 
                 System.out.println("ID: " + rs.getInt("food_id"));
                 System.out.println("Name: " + rs.getString("food_name"));
@@ -51,6 +83,10 @@ public class FoodManager {
                 System.out.println("----------------------");
             }
 
+            if (!found) {
+                System.out.println("No Food Records Found!");
+            }
+
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -58,6 +94,11 @@ public class FoodManager {
 
     // Search Food By ID
     public Food searchFood(int id) {
+
+        if (id <= 0) {
+            System.out.println("Error: Food ID must be greater than zero!");
+            return null;
+        }
 
         String sql = "SELECT * FROM food_items WHERE food_id = ?";
 
@@ -69,7 +110,6 @@ public class FoodManager {
             try (ResultSet rs = ps.executeQuery()) {
 
                 if (rs.next()) {
-
                     return new Food(
                             rs.getInt("food_id"),
                             rs.getString("food_name"),
@@ -81,6 +121,8 @@ public class FoodManager {
                 }
             }
 
+            System.out.println("Food Not Found!");
+
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -90,6 +132,11 @@ public class FoodManager {
 
     // Delete Food
     public void deleteFood(int id) {
+
+        if (id <= 0) {
+            System.out.println("Error: Food ID must be greater than zero!");
+            return;
+        }
 
         String sql = "DELETE FROM food_items WHERE food_id = ?";
 
