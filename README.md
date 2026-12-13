@@ -1,40 +1,17 @@
+## Project Workflow
 
-# Food Nutrition Calculator
+The Food Nutrition Calculator follows a simple workflow:
 
-A Java-based Food Nutrition Calculator that helps users track their daily nutritional intake.
+1. User selects an operation from the main menu.
+2. Food information is entered or retrieved from the database.
+3. Nutrition values are calculated based on food quantity.
+4. Daily nutritional records are stored.
+5. Users can compare their intake with daily nutrition targets.
 
-## Features
-- Add Food Items
-- View All Foods
-- Search Food by ID
-- Delete Food Items
-- Calculate Calories
-- Track Protein, Carbohydrates and Fats
-- Set Daily Nutrition Targets
-- View Daily Nutrition Summary
+## Future Enhancements
 
-## Technologies Used
-- Java
-- MySQL
-- JDBC
-- Maven
-- IntelliJ IDEA
-
-## Database
-Database Name: food_nutrition
-
-## Requirements
-- Java JDK
-- MySQL Server
-- IntelliJ IDEA
-- Maven
-
-## How to Run
-1. Clone the repository.
-2. Create the MySQL database.
-3. Configure DB_PASSWORD environment variable.
-4. Open the project in IntelliJ IDEA.
-5. Run Main.java.
-
-## Author
-Food Nutrition Calculator Project
+- Graphical User Interface (GUI)
+- Weekly and monthly nutrition reports
+- Food category management
+- Export nutrition reports
+- Improved user experience
